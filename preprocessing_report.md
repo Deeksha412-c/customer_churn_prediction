@@ -1,146 +1,176 @@
-# Customer Churn Prediction Pipeline
-## Data Preprocessing & Feature Engineering Report
+# Customer Churn Prediction
+## Data Preprocessing Report
 
 ### 1. Project Overview
 
-The Customer Churn Prediction project focuses on understanding customer behavior and preparing customer data for machine learning.
+This report documents the initial data exploration and preprocessing activities performed as part of the Customer Churn Prediction project.
 
-The primary objective is to develop a structured data preprocessing pipeline that transforms raw customer information into clean, consistent, and machine-learning-ready data.
+The objective was to understand the dataset, identify data characteristics, and prepare customer information for machine learning.
 
-This project covers data exploration, categorical encoding, feature scaling, outlier detection, feature engineering, feature selection, and pipeline development.
+### 2. Dataset Description
 
-### 2. Project Objectives
+- **Dataset:** Customer Churn Dataset
+- **Source:** https://bit.ly/customer-churn-data
+- **Total records:** 500
+- **Total columns:** 9
 
-- Understand the structure and characteristics of customer data.
-- Identify missing values and duplicate records.
-- Analyze customer churn distribution.
-- Convert categorical variables into numerical representations.
-- Apply feature scaling techniques.
-- Detect and handle statistical outliers.
-- Create meaningful features from existing variables.
-- Select relevant features for machine learning.
-- Build a reusable preprocessing pipeline.
+#### Dataset Features
 
-### 3. Dataset Description
+| Column | Description |
+|---|---|
+| CustomerID | Unique customer identifier |
+| Tenure | Number of months the customer has stayed |
+| MonthlyCharges | Monthly amount charged |
+| TotalCharges | Total amount charged |
+| Contract | Customer contract type |
+| PaymentMethod | Customer payment method |
+| PaperlessBilling | Paperless billing status |
+| SeniorCitizen | Senior citizen indicator (0 or 1) |
+| Churn | Target variable indicating customer churn (0 or 1) |
 
-**Dataset Name:** customer_churn.csv
+### 3. Day 1: Data Exploration and Understanding
 
-**Dataset Dimensions:**
-- Total Records: 500
-- Total Columns: 9
-- Numerical Columns: 5
-- Categorical Columns: 4
+**Activities performed:**
 
-#### Dataset Attributes
+- Imported the required Python libraries.
+- Loaded the dataset using Pandas.
+- Examined the first few records.
+- Checked dataset dimensions and column information.
+- Generated descriptive statistics.
+- Examined categorical variable distributions.
+- Visualized numerical distributions and churn distribution.
+- Investigated missing values and duplicate records.
 
-| Column | Description | Data Type |
-|---|---|---|
-| CustomerID | Unique customer identifier | String |
-| Tenure | Customer subscription duration | Integer |
-| MonthlyCharges | Monthly customer charges | Integer |
-| TotalCharges | Total accumulated charges | Integer |
-| Contract | Customer contract type | String |
-| PaymentMethod | Customer payment method | String |
-| PaperlessBilling | Paperless billing preference | String |
-| SeniorCitizen | Senior citizen indicator (0/1) | Integer |
-| Churn | Customer churn indicator (0/1) | Integer |
+**Dataset observations:**
 
-### 4. Data Exploration
-
-The dataset was loaded using the Pandas library.
-
-Initial inspection was performed using:
-- `head()` to display the first five records.
-- `shape` to identify dataset dimensions.
-- `info()` to inspect column data types and non-null values.
-- `describe(include='all')` to generate statistical summaries.
-
-#### Initial Findings
-
-- The dataset contains 500 customer records and 9 attributes.
+- The dataset contains 500 customer records and 9 columns.
 - CustomerID contains unique customer identifiers.
-- Tenure ranges from 1 to 71 months.
-- MonthlyCharges range from 20 to 199.
-- TotalCharges range from 159 to 7992.
-- Contract contains three distinct categories.
-- PaymentMethod contains three distinct categories.
-- PaperlessBilling contains two distinct categories.
-- Churn is represented as a binary variable.
+- Churn is the target variable.
+- There are 447 customers who stayed and 53 customers who churned.
 
-### 5. Statistical Analysis
+**Target distribution:**
 
-| Metric | Tenure | MonthlyCharges | TotalCharges |
-|---|---:|---:|---:|
-| Mean | 36.532 | 113.636 | 4237.882 |
-| Median | 37 | 115 | 4182.5 |
-| Standard Deviation | 20.667 | 51.800 | 2260.620 |
-| Minimum | 1 | 20 | 159 |
-| Maximum | 71 | 199 | 7992 |
-
-The statistical summary provides an initial understanding of customer tenure, monthly charges, and accumulated charges.
-
-### 6. Initial Churn Analysis
-
-The target variable is `Churn`.
-
-- 0 represents customers who stayed.
-- 1 represents customers who left.
-
-#### Churn Distribution
-
-| Customer Category | Count | Percentage |
+| Churn status | Customer count | Percentage |
 |---|---:|---:|
-| Retained Customers | 447 | 89.4% |
-| Churned Customers | 53 | 10.6% |
-| Total | 500 | 100% |
+| Stayed (0) | 447 | 89.4% |
+| Churned (1) | 53 | 10.6% |
 
-The dataset contains an imbalanced target distribution, with retained customers representing the majority class.
+**Outcome:**
 
-This imbalance will be considered during subsequent model development and evaluation.
+The dataset was explored and its numerical, categorical, and target variables were identified. The target distribution showed class imbalance, with fewer churned customers than retained customers.
 
-### 7. Initial Data Quality Assessment
+### 4. Day 2: Categorical Data Encoding
 
-The following checks were performed:
+**Objective:**
 
-- Missing-value inspection.
-- Duplicate-record inspection.
-- Duplicate customer identifier inspection.
-- Categorical value distribution analysis.
-- Target variable distribution analysis.
+Convert categorical variables into numerical representations suitable for machine learning algorithms.
 
-Detailed verification results will be incorporated after reviewing the corresponding notebook outputs.
+**Techniques implemented:**
 
-### 8. Initial Observations
+**1. Label Encoding**
 
-1. CustomerID is an identifier and should not be used as a predictive feature.
-2. Tenure, MonthlyCharges, and TotalCharges are numerical attributes.
-3. Contract, PaymentMethod, and PaperlessBilling require categorical encoding.
-4. SeniorCitizen is already represented as a binary variable.
-5. Churn is the target variable for the prediction task.
-6. The target distribution indicates class imbalance.
+- Applied LabelEncoder to demonstrate encoding of the PaperlessBilling variable.
+- Converted categorical labels into integer representations.
 
-### 9. Tools and Technologies
+**2. One-Hot Encoding**
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
+- Applied OneHotEncoder to PaymentMethod.
+- Created separate binary columns for categorical values.
+- Used `handle_unknown='ignore'` to handle previously unseen categories.
 
-### 10. Conclusion
+**3. Ordinal Encoding**
 
-The initial exploration established the structure, attributes, and statistical characteristics of the customer churn dataset.
+- Applied OrdinalEncoder to Contract.
+- Defined the following order:
 
-The dataset contains 500 records and 9 columns, including numerical customer information, categorical attributes, and a binary churn target.
+| Contract | Encoded value |
+|---|---:|
+| Month-to-month | 0 |
+| One year | 1 |
+| Two year | 2 |
 
-The initial churn analysis identified 53 churned customers and 447 retained customers.
+**Outcome:**
 
-These findings establish the foundation for the next stages of the project, which will focus on categorical encoding, feature scaling, outlier treatment, feature engineering, and the development of a complete preprocessing pipeline.
+Successfully implemented and examined three categorical encoding techniques.
 
----
+### 5. Day 3: Feature Scaling
 
-**Project:** Customer Churn Prediction Pipeline  
-**Phase:** Week 10 – Day 1  
-**Status:** Initial Data Exploration Completed
+**Objective:**
+
+Bring numerical features to comparable scales to support machine learning algorithms.
+
+**Numerical features selected:**
+
+- Tenure
+- MonthlyCharges
+- TotalCharges
+- SeniorCitizen
+
+CustomerID and Churn were excluded from scaling.
+
+**Techniques implemented:**
+
+**1. StandardScaler**
+
+Transformed numerical features to have approximately zero mean and unit variance.
+
+**2. MinMaxScaler**
+
+Transformed numerical values into a range between 0 and 1.
+
+**Validation:**
+
+- Standard-scaled values were examined using descriptive statistics.
+- Min-max-scaled values were checked for minimum and maximum values.
+- Distribution plots and boxplots were used for visual comparison.
+
+**Outcome:**
+
+Successfully implemented and compared standardization and normalization techniques.
+
+### 6. Day 4: Outlier Detection and Handling
+
+**Objective:**
+
+Identify potential outliers in numerical customer features.
+
+**Features examined:**
+
+- Tenure
+- MonthlyCharges
+- TotalCharges
+
+SeniorCitizen was excluded because it is a binary variable.
+
+**Methods implemented:**
+
+**1. Interquartile Range (IQR)**
+
+Used the first and third quartiles to calculate lower and upper outlier boundaries.
+
+**2. Z-Score**
+
+Used Z-scores to identify observations with an absolute Z-score greater than 3.
+
+**Results:**
+
+The IQR and Z-score analyses identified zero potential outliers in the three selected numerical features.
+
+No observations were removed or capped. The original dataset was preserved.
+
+**Outcome:**
+
+Successfully implemented two outlier detection techniques and compared their results.
+
+### 7. Overall Conclusion
+
+The first four days focused on understanding and preparing the customer churn dataset.
+
+The activities included:
+
+- Initial data exploration
+- Categorical data encoding
+- Numerical feature scaling
+- Outlier detection and handling
+
+These preprocessing exercises provided the foundation for subsequent feature engineering, feature selection, and machine learning pipeline development.
